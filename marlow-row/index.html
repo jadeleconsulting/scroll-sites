@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: title + description -->
+<title>Marlow Row Interiors · Interiors that feel lived in</title>
+<meta name="description" content="Marlow Row is an interior design studio in Scottsdale, designing calm, warm homes room by room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- EDIT: fonts. One display font + one body font, from the scene card. -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* EDIT: colors and fonts from the scene card. One accent color only. */
+:root{
+  --bg:#f2ede6; --panel:#e8e1d7; --ink:#1f1b17; --mute:#6b6259; --line:rgba(31,27,23,.14);
+  --accent:#a84a32; --on-accent:#fbf7f2;
+  --film-ink:#f6f1ea;            /* text color over the film */
+  --display:'Bodoni Moda',Georgia,serif; --body:'Manrope',system-ui,sans-serif;
+  --display-weight:400; --display-case:none; --display-track:-.02em;
+  /* dark looks add: --cta-bg (closing panel) and --cta-ink */
+}
+/* ===== STYLES: do not edit below this line ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.d{font-family:var(--display);font-weight:var(--display-weight);text-transform:var(--display-case);letter-spacing:var(--display-track)}
+.eyebrow{font:600 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font:600 .95rem/1 var(--body);text-decoration:none;border:1px solid var(--line);transition:transform .2s ease}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;color:var(--film-ink);transition:color .3s,background .3s}
+.nav.solid{color:var(--ink);background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.nav .mark{font-size:1.35rem;text-decoration:none}
+.nav .btn{padding:11px 20px;font-size:.85rem}
+
+/* film */
+main{position:relative;z-index:1;background:var(--bg)}
+#tour{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d0c0b}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,9,8,.42) 0%,rgba(10,9,8,0) 26%,rgba(10,9,8,0) 45%,rgba(10,9,8,.74) 100%)}
+.hero{position:absolute;left:5vw;right:5vw;bottom:13vh;max-width:900px;color:var(--film-ink)}
+.hero h1{font-size:clamp(2.6rem,7vw,6rem);line-height:.98}
+.hero p{margin-top:16px;opacity:.88;font-size:clamp(1rem,1.6vw,1.15rem);max-width:46ch}
+.hero .hint{margin-top:32px;color:var(--film-ink);opacity:.7}
+.beat{position:absolute;left:5vw;right:5vw;bottom:12vh;color:var(--film-ink);pointer-events:none;font-size:clamp(2.2rem,6.2vw,5.4rem);line-height:1.02}
+.beat .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.beat .w{display:inline-block;will-change:transform}
+.beat small{display:block;margin-top:14px;font:600 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.lockup{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--film-ink);pointer-events:none;opacity:0}
+.lockup b{display:block;font-size:clamp(3rem,11vw,10rem);line-height:.95;font-weight:var(--display-weight)}
+.lockup span{display:block;margin-top:18px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.14)}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.load{position:absolute;right:5vw;bottom:5vh;font:600 .7rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--film-ink);opacity:.7;transition:opacity .4s}
+.err{position:absolute;left:5vw;right:5vw;top:40vh;padding:16px 20px;background:#2a1715;color:#f6e9e6;border:1px solid #6b2e28;border-radius:10px;font-size:.95rem;display:none}
+
+/* intro */
+.wrap{padding:clamp(80px,12vw,160px) 5vw}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;max-width:1280px}
+.intro h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.04}
+.intro p{color:var(--mute);font-size:1.08rem;max-width:44ch}
+
+/* sticky card stack */
+.stack{padding:0 5vw clamp(80px,10vw,140px);max-width:1280px}
+.stack-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.stack-head h2{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.05}
+.card{position:sticky;top:calc(96px + var(--i) * 22px);height:min(72vh,620px);margin-bottom:6vh;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--panel);transform-origin:50% 0;will-change:transform,filter}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .txt{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.card .num{font-size:clamp(3rem,6vw,5.5rem);line-height:1;color:var(--mute)}
+.card h3{font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.05;margin-bottom:12px}
+.card p{color:var(--mute);max-width:36ch}
+
+/* pinned zoom-out */
+.zoom{position:relative;height:260vh}
+.zoom .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.zoom .frame{position:absolute;inset:0;will-change:clip-path}
+.zoom .frame img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.zoom .ztxt{position:absolute;left:5vw;right:5vw;bottom:6vh;display:flex;justify-content:space-between;align-items:end;gap:24px;opacity:0;will-change:opacity,transform}
+.zoom .ztxt h2{font-size:clamp(1.8rem,4vw,3.4rem);line-height:1.05;max-width:16ch}
+.zoom .ztxt p{color:var(--mute);max-width:34ch}
+
+/* details list */
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);max-width:1280px}
+.details h2{grid-column:1/-1;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.05;margin-bottom:40px}
+.details div{padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px}
+.details b{font-weight:600}
+.details span{color:var(--mute);text-align:right}
+
+/* curtain: the last section lifts away and the footer waits underneath */
+.cta{background:var(--cta-bg,var(--ink));color:var(--cta-ink,var(--bg));padding:clamp(96px,14vw,180px) 5vw;border-radius:0 0 24px 24px}
+.cta h2{font-size:clamp(2.4rem,7vw,6rem);line-height:.98;max-width:14ch}
+.cta p{margin:24px 0 40px;opacity:.75;max-width:44ch}
+.cta .btn{border-color:rgba(255,255,255,.3)}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:0;background:var(--bg);padding:clamp(48px,8vw,96px) 5vw 40px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:end}
+.foot .big{font-size:clamp(3rem,12vw,11rem);line-height:.9}
+.foot .meta{color:var(--mute);font-size:.9rem;line-height:1.8}
+.disclose{margin-top:32px;color:var(--mute);font-size:.78rem;max-width:80ch}
+
+@media (max-width:760px){
+  .intro,.details{grid-template-columns:1fr}
+  .card{grid-template-columns:1fr;grid-template-rows:55% 45%;height:76vh}
+  .card .num{font-size:2.6rem}
+  .zoom .ztxt{flex-direction:column;align-items:start}
+  .hero,.beat{bottom:14vh}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <!-- EDIT: wordmark + top button -->
+  <a class="mark d" href="#top">Marlow Row</a>
+  <a class="btn primary" href="#book">Book a consult</a>
+</nav>
+
+<main id="top">
+  <div id="tour">
+    <div class="stage">
+      <canvas id="cv" aria-label="An empty sunlit room furnishes itself as you scroll."></canvas>
+      <div class="shade"></div>
+      <!-- EDIT: opening headline over the first frame -->
+      <div class="hero" id="hero">
+        <div class="eyebrow" style="color:inherit;opacity:.8">Scottsdale, AZ</div>
+        <h1 class="d" style="margin-top:16px">Every room starts empty</h1>
+        <p>Scroll to watch this one come together.</p>
+        <div class="hint eyebrow">Scroll</div>
+      </div>
+      <div id="beats"></div>
+      <div class="lockup" id="lockup"><div><b class="d">Marlow Row</b><span class="eyebrow" style="color:inherit">Interior design · Scottsdale</span></div></div>
+      <div class="load" id="load">Loading 0%</div>
+      <div class="err" id="err"></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+
+  <!-- EDIT: intro -->
+  <section class="wrap">
+    <div class="intro">
+      <h2 class="d">We design the room around how you actually live in it.</h2>
+      <p>Light first, then the pieces you sit on, then the things that make it yours. We plan it all before anything is ordered.</p>
+    </div>
+  </section>
+
+  <!-- EDIT: card stack. 3 or 4 cards. Images: card-1.jpg ... -->
+  <section class="stack" id="stack">
+    <div class="stack-head"><h2 class="d">What we do</h2><span class="eyebrow">Three ways to start</span></div>
+    <article class="card" style="--i:0"><img src="card-1.jpg" alt="Plaster wall and oak floor samples"><div class="txt"><span class="num d">01</span><div><h3 class="d">Full-home design</h3><p>Every room planned together, from plaster colors to the last lamp.</p></div></div></article>
+    <article class="card" style="--i:1"><img src="card-2.jpg" alt="A styled corner with a bouclé chair"><div class="txt"><span class="num d">02</span><div><h3 class="d">One-room refresh</h3><p>The room you use most, finished properly.</p></div></div></article>
+    <article class="card" style="--i:2"><img src="card-3.jpg" alt="A dining nook with a glowing pendant"><div class="txt"><span class="num d">03</span><div><h3 class="d">Furniture sourcing</h3><p>We find the pieces, order them and place them.</p></div></div></article>
+  </section>
+
+  <!-- EDIT: pinned zoom-out. Image: zoom.jpg -->
+  <section class="zoom" id="zoom">
+    <div class="pin">
+      <div class="frame" id="zframe"><img src="zoom.jpg" alt="The finished living room at dusk" id="zimg"></div>
+      <div class="ztxt" id="ztxt"><h2 class="d">Designed to be lived in</h2><p>The same room at dusk. Nothing staged, everything used.</p></div>
+    </div>
+  </section>
+
+  <!-- EDIT: details. Only things that are true for this brand. -->
+  <section class="wrap">
+    <div class="details">
+      <h2 class="d">How it works</h2>
+      <div><b>First visit</b><span>In your home or by video</span></div>
+      <div><b>Service area</b><span>Scottsdale and the Phoenix valley</span></div>
+      <div><b>Projects</b><span>One room to a full home</span></div>
+      <div><b>Timeline</b><span>Planned with you at the first visit</span></div>
+    </div>
+  </section>
+
+  <!-- EDIT: closing call to action -->
+  <section class="cta" id="book">
+    <div class="eyebrow" style="color:inherit;opacity:.7">Start with one room</div>
+    <h2 class="d" style="margin-top:20px">Let's start with your room</h2>
+    <p>Tell us which room you live in most. We'll take it from there.</p>
+    <a class="btn primary" href="mailto:hello@marlowrow.example?subject=Book%20a%20consult">Book a consult</a>
+  </section>
+</main>
+
+<!-- EDIT: footer. Keep the AI disclosure sentence. -->
+<footer id="foot">
+  <div class="foot">
+    <div class="big d">Marlow Row</div>
+    <div class="meta">Scottsdale, AZ<br>By appointment<br><a href="mailto:hello@marlowrow.example">hello@marlowrow.example</a></div>
+  </div>
+  <p class="disclose">Film and images on this page are AI-generated for illustration.</p>
+</footer>
+
+<script>
+/* EDIT: one entry per clip, in order. Files sit in the same folder as this page.
+   beat = the line that rises in over that part of the film (2 to 6 words; use | for a line break).
+   Keep the double quotes around every value.
+   The LAST clip gets no beat: the brand lockup lands there instead. */
+const CONFIG = {
+  clips: [
+    { src: "clip-1.mp4", beat: "Start with|the light", sub: "Space planning" },
+    { src: "clip-2.mp4", beat: "Then the pieces|that hold you", sub: "Furniture" },
+    { src: "clip-3.mp4", beat: "", sub: "" },
+  ],
+  scrollPerClip: 1.7   // screen-heights of scrolling per clip. Higher = slower.
+};
+
+/* ===== ENGINE: do not edit below this line ===== */
+(() => {
+  if (location.protocol.startsWith('http') && !/\/$|\.[a-z0-9]+$/i.test(location.pathname)) { location.replace(location.pathname + '/' + location.search + location.hash); return; }
+  const clips = CONFIG.clips;
+  const tour = document.getElementById('tour');
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const heroEl = document.getElementById('hero'), barEl = document.getElementById('bar');
+  const loadEl = document.getElementById('load'), errEl = document.getElementById('err');
+  const lockEl = document.getElementById('lockup'), navEl = document.getElementById('nav');
+  const small = Math.min(screen.width, screen.height) <= 700 || innerWidth <= 700;
+  const MAXW = small ? 720 : 1280;
+  const FRAME_CAP = small ? 260 : 420;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bg = '#0d0c0b';
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+
+  tour.style.height = (clips.length * CONFIG.scrollPerClip * 100 + 100) + 'vh';
+
+  // beats: words rise in with the scroll, then lift away
+  const beatWrap = document.getElementById('beats');
+  const beatEls = clips.map(c => {
+    const d = document.createElement('div'); d.className = 'beat d'; d.setAttribute('aria-hidden', 'true');
+    const words = [];
+    (c.beat || '').split('|').filter(Boolean).forEach(line => {
+      const ln = document.createElement('span'); ln.className = 'ln';
+      line.trim().split(/\s+/).forEach((w, j, arr) => {
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = w + (j < arr.length - 1 ? ' ' : '');
+        ln.appendChild(s); words.push(s);
+      });
+      d.appendChild(ln);
+    });
+    if (c.sub && c.beat) { const s = document.createElement('small'); s.textContent = c.sub; d.appendChild(s); }
+    d.style.visibility = 'hidden';
+    beatWrap.appendChild(d); return { el: d, words, sub: d.querySelector('small') };
+  });
+
+  function fit() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    lastDrawn = -1;
+  }
+  function draw(src, sw, sh) {
+    const W = cv.width, H = cv.height, sa = sw / sh, ca = W / H;
+    const contain = sa < 0.9 && ca > 1.1;
+    const s = contain ? Math.min(W / sw, H / sh) : Math.max(W / sw, H / sh);
+    const w = sw * s, h = sh * s;
+    if (contain) { ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
+    ctx.drawImage(src, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  const showErr = m => { errEl.textContent = m; errEl.style.display = 'block'; loadEl.style.opacity = 0; };
+
+  function loadVideo(src) {
+    return new Promise((res, rej) => {
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+      document.body.appendChild(v);
+      v.addEventListener('loadeddata', () => res(v), { once: true });
+      v.addEventListener('error', () => rej(new Error(src)), { once: true });
+      v.src = src; v.load();
+    });
+  }
+  const seek = (v, t) => new Promise(r => {
+    v.addEventListener('seeked', () => {
+      if (v.requestVideoFrameCallback) { let done = false; const fin = () => { if (!done) { done = true; r(); } }; v.requestVideoFrameCallback(fin); setTimeout(fin, 120); }
+      else requestAnimationFrame(() => requestAnimationFrame(r));
+    }, { once: true });
+    v.currentTime = t;
+  });
+
+  let mode = 'wait', vids = [], segs = [], frames = [], total = 0, totalDur = 0, filled = 0;
+  let cur = 0, lastDrawn = -1;
+
+  function save(slots, v, w, h) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(v, 0, 0, w, h);
+    c.toBlob(b => {
+      const img = new Image(); img.decoding = 'async'; img.src = URL.createObjectURL(b);
+      slots.forEach(n => { frames[n] = img; });
+      filled += slots.length;
+      loadEl.textContent = 'Loading ' + Math.min(100, Math.round(filled / total * 100)) + '%';
+      if (filled >= total) loadEl.style.opacity = 0;
+    }, 'image/jpeg', 0.84);
+  }
+  function capturePlaying(v, sg, w, h, rate) {
+    return new Promise(resolve => {
+      const step = v.duration / (sg.count - 1), st = { next: 0 };
+      let over = false;
+      const finish = why => { if (over) return; over = true; v.pause(); resolve(Object.assign(st, { why })); };
+      const grab = (now, meta) => {
+        if (over) return;
+        const t = meta ? meta.mediaTime : v.currentTime, slots = [];
+        while (st.next < sg.count && st.next * step <= t + 0.02) slots.push(sg.start + st.next++);
+        if (slots.length) save(slots, v, w, h);
+        if (st.next >= sg.count) finish('done'); else v.requestVideoFrameCallback(grab);
+      };
+      v.addEventListener('ended', () => {
+        if (over) return;
+        const slots = []; while (st.next < sg.count) slots.push(sg.start + st.next++);
+        if (slots.length) save(slots, v, w, h);
+        finish('done');
+      }, { once: true });
+      setTimeout(() => finish('slow'), (v.duration / rate) * 1000 + 6000);
+      v.requestVideoFrameCallback(grab);
+      v.playbackRate = rate;
+      v.play().catch(() => finish('blocked'));
+    });
+  }
+  async function captureSeeking(v, sg, w, h, from) {
+    const end = Math.max(0, v.duration - 0.05);
+    for (let f = from; f < sg.count; f++) { await seek(v, end * f / (sg.count - 1)); save([sg.start + f], v, w, h); }
+  }
+  async function start() {
+    try { vids = await Promise.all(clips.map(c => loadVideo(c.src))); }
+    catch (e) { showErr('Could not find ' + e.message + '. Put the video files in the same folder as this page, named exactly as in CONFIG.'); return; }
+    totalDur = vids.reduce((a, v) => a + v.duration, 0);
+    const fps = Math.min(24, FRAME_CAP / totalDur);
+    const rate = Math.max(1, Math.min(4, 48 / fps));
+    let acc = 0;
+    segs = vids.map(v => { const n = Math.max(8, Math.round(v.duration * fps)); const s = { start: acc, count: n }; acc += n; return s; });
+    total = acc; frames = new Array(total);
+    draw(vids[0], vids[0].videoWidth, vids[0].videoHeight);
+    try {
+      const t = document.createElement('canvas'); t.width = t.height = 4;
+      const tc = t.getContext('2d'); tc.drawImage(vids[0], 0, 0, 4, 4); tc.getImageData(0, 0, 1, 1);
+    } catch (e) { mode = 'live'; loadEl.textContent = 'Preview mode'; setTimeout(() => loadEl.style.opacity = 0, 2500); return; }
+    mode = 'bake';
+    await Promise.all(vids.map(async (v, k) => {
+      const sc = Math.min(1, MAXW / v.videoWidth), w = Math.round(v.videoWidth * sc), h = Math.round(v.videoHeight * sc);
+      let from = 0;
+      if (v.requestVideoFrameCallback) { const r = await capturePlaying(v, segs[k], w, h, rate); from = r.next; }
+      if (from < segs[k].count) await captureSeeking(v, segs[k], w, h, from);
+      v.removeAttribute('src'); v.load(); v.remove();
+    }));
+  }
+  function progress() {
+    const max = tour.offsetHeight - innerHeight;
+    return max > 0 ? clamp(-tour.getBoundingClientRect().top / max) : 0;
+  }
+
+  // type that moves with the film
+  function setBeats(k, local, p) {
+    const last = clips.length - 1;
+    beatEls.forEach((b, i) => {
+      if (i !== k || !b.words.length) { b.el.style.visibility = 'hidden'; return; }
+      b.el.style.visibility = 'visible';
+      const inP = clamp((local - 0.06) / 0.34), outP = clamp((local - 0.8) / 0.16);
+      b.words.forEach((w, j) => {
+        const a = reduce ? (inP > 0 ? 1 : 0) : ease(clamp(inP * 1.6 - j * 0.12));
+        const y = (1 - a) * 110 - outP * 40;
+        w.style.transform = 'translateY(' + y + '%)';
+        w.style.opacity = String((1 - outP) * (reduce ? a : 1));
+      });
+      if (b.sub) b.sub.style.opacity = String(clamp(inP * 2 - 0.8) * (1 - outP) * 0.75);
+    });
+    const lk = k === last ? clamp((local - 0.35) / 0.45) : 0;
+    lockEl.style.opacity = String(ease(lk));
+    lockEl.style.transform = reduce ? 'none' : 'scale(' + (1.18 - 0.18 * ease(lk)) + ')';
+  }
+
+  function tick() {
+    const p = progress();
+    heroEl.style.opacity = String(clamp(1 - p / 0.045));
+    heroEl.style.transform = reduce ? 'none' : 'translateY(' + (-p / 0.045 * 24) + 'px)';
+    barEl.style.transform = 'scaleX(' + p + ')';
+    navEl.classList.toggle('solid', tour.getBoundingClientRect().bottom <= 80);
+    if (mode === 'bake') {
+      const target = p * (total - 1);
+      cur = reduce ? target : cur + (target - cur) * 0.16;
+      let i = Math.min(Math.round(cur), total - 1);
+      while (i > 0 && !(frames[i] && frames[i].complete && frames[i].naturalWidth)) i--;
+      const im = frames[i];
+      if (i !== lastDrawn && im && im.complete && im.naturalWidth) { draw(im, im.naturalWidth, im.naturalHeight); lastDrawn = i; }
+      const k = segs.findIndex(s => i < s.start + s.count);
+      if (k >= 0) setBeats(k, (i - segs[k].start) / segs[k].count, p);
+    } else if (mode === 'live' && vids.length) {
+      const target = p * totalDur;
+      cur = reduce ? target : cur + (target - cur) * 0.2;
+      let t = cur, k = 0;
+      while (k < vids.length - 1 && t > vids[k].duration) { t -= vids[k].duration; k++; }
+      const v = vids[k]; t = Math.min(t, v.duration - 0.05);
+      if (!v.seeking && Math.abs(v.currentTime - t) > 0.04) v.currentTime = t;
+      if (v.readyState >= 2) draw(v, v.videoWidth, v.videoHeight);
+      setBeats(k, t / v.duration, p);
+    }
+    fx();
+    requestAnimationFrame(tick);
+  }
+
+  // card stack, pinned zoom-out, curtain footer
+  const cards = [...document.querySelectorAll('.card')];
+  const zoom = document.getElementById('zoom'), zframe = document.getElementById('zframe');
+  const zimg = document.getElementById('zimg'), ztxt = document.getElementById('ztxt');
+  const main = document.querySelector('main'), foot = document.getElementById('foot');
+  function curtain() { main.style.marginBottom = foot.offsetHeight + 'px'; }
+  function fx() {
+    const vh = innerHeight;
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      if (!next || reduce) { c.style.transform = ''; c.style.filter = ''; return; }
+      const d = clamp(1 - (next.getBoundingClientRect().top - c.getBoundingClientRect().top) / (vh * 0.75));
+      c.style.transform = 'scale(' + (1 - d * 0.06) + ')';
+      c.style.filter = 'brightness(' + (1 - d * 0.35) + ')';
+    });
+    if (zoom) {
+      const r = zoom.getBoundingClientRect();
+      const t = clamp(-r.top / (r.height - vh));
+      const z = reduce ? 1 : ease(clamp(t / 0.7));
+      const sideX = small ? 6 : 24, top = small ? 14 : 12, bot = small ? 34 : 26;
+      zframe.style.clipPath = 'inset(' + (z * top) + 'vh ' + (z * sideX) + 'vw ' + (z * bot) + 'vh ' + (z * sideX) + 'vw round ' + (z * 16) + 'px)';
+      zimg.style.transform = 'scale(' + (1.18 - 0.18 * z) + ')';
+      const tt = clamp((t - 0.6) / 0.25);
+      ztxt.style.opacity = String(tt);
+      ztxt.style.transform = reduce ? 'none' : 'translateY(' + (1 - tt) * 24 + 'px)';
+    }
+  }
+
+  addEventListener('resize', () => { fit(); curtain(); });
+  addEventListener('load', curtain);
+  fit(); curtain(); start(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
